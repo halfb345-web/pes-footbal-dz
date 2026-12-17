@@ -1,0 +1,29 @@
+name: Build and test
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.7
+      - name: Loopback self-test of the LAN core
+        run: |
+          mkdir -p /tmp/out
+          javac -d /tmp/out $(find lan-core/src -name '*.java')
+          java -cp /tmp/out com.pesdz.lan.LanSelfTest
+      - name: Build debug APK
+        run: gradle :app:assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pes-dz-lan-debug-apk
+          path: app/build/outputs/apk/debug/*.apk

@@ -1,0 +1,26 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.pesdz.lanapp'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.pesdz.lanapp'
+        minSdk 21          // Android 5.0+ : covers old/cheap phones
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+        // No native code: runs on 32-bit (armeabi-v7a) and 64-bit phones alike.
+    }
+    buildTypes {
+        release { minifyEnabled false }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    implementation project(':lan-core')
+}

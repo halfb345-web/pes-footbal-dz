@@ -6,4 +6,4 @@ dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
 rootProject.name = "pes-footbal-dz"
-include ':app', ':lan-core'
+include ':app', ':lan-core', ':game'

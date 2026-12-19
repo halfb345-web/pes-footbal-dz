@@ -109,3 +109,5 @@ body.touch.inmatch.live #touch{display:block}
 @media (orientation:portrait) and (max-width:700px){ body.inmatch #rotate{display:flex} }
 @media (max-width:640px){ .grid{grid-template-columns:repeat(2,1fr)} }
 @media (max-height:420px) and (min-width:641px){ .grid{grid-template-columns:repeat(4,1fr)} .tcard{min-height:60px;padding:6px} .jersey{width:34px;height:24px} }
+
+#rotate.off{display:none!important}

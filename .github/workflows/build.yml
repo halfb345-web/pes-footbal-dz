@@ -3,6 +3,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -22,9 +25,21 @@ jobs:
           mkdir -p /tmp/out
           javac -d /tmp/out $(find lan-core/src -name '*.java')
           java -cp /tmp/out com.pesdz.lan.LanSelfTest
-      - name: Build debug APK
-        run: gradle :app:assembleDebug --no-daemon
+      - name: Build debug APKs
+        run: gradle :app:assembleDebug :game:assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: pes-dz-lan-debug-apk
           path: app/build/outputs/apk/debug/*.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: football-dz-apk
+          path: game/build/outputs/apk/debug/*.apk
+      - name: Publish football APK to the latest release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp game/build/outputs/apk/debug/game-debug.apk football-dz.apk
+          gh release view football-latest >/dev/null 2>&1 || gh release create football-latest --title "Football DZ (latest APK)" --notes "Auto-built from main. Download football-dz.apk and install." 
+          gh release upload football-latest football-dz.apk --clobber

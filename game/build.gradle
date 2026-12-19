@@ -1,0 +1,28 @@
+plugins { id 'com.android.application' }
+
+// The web game in /docs is copied into the APK's assets at build time (single source of truth).
+def webAssets = layout.buildDirectory.dir('webassets')
+tasks.register('copyWeb', Copy) {
+    from("${rootDir}/docs") { include 'index.html', 'css/**', 'js/**' }
+    into(webAssets.map { it.dir('web') })
+}
+
+android {
+    namespace 'com.pesdz.football'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.pesdz.football'
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    sourceSets.main.assets.srcDir webAssets
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+tasks.matching { it.name == 'preBuild' }.configureEach { dependsOn 'copyWeb' }

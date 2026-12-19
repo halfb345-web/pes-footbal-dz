@@ -202,3 +202,6 @@ window.addEventListener('resize', () => rend.resize()); window.addEventListener(
 if (Q.get('autoplay')) startMatch({ mode: 'auto', t0: TEAMS[0], t1: TEAMS[1], humans: [false, false] });
 else { startDemo(); ui.showMenu(menuH); }
 requestAnimationFrame(frame);
+
+// Tap the rotate hint to dismiss it (auto-rotate may be off on the phone)
+{ const r = document.getElementById('rotate'); if (r) r.addEventListener('click', () => r.classList.add('off')); }
